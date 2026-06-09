@@ -1,0 +1,110 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Store</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="nav-left">
+            <img src="{% static 'images/pokemon-23.svg' %}" class="logo">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'explore' %}">Explore</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            
+
+            {% if user.is_authenticated and user.is_superuser %}
+                <a href="{% url 'viewitems' %}">View Products</a>
+                <a href="{% url 'additems' %}">Add Products</a>
+                <a href="{% url 'viewusers' %}">View Users</a>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+            {% endif %}
+        </div>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <a href="{% url 'viewitems' %}">Shop</a>
+                <a href="{% url 'view_cart' %}">🛒 Cart</a>
+                <a href="{% url 'view_wishlist' %}">❤️ Wishlist</a>
+                <a href="{% url 'signout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'signin' %}">Sign In</a>
+                <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
+            {% endif %}
+        </div>
+
+    </nav>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+
+        <h1>Welcome to the Pokémon Store</h1>
+
+        {% if user.is_authenticated %}
+
+            {% if user.is_superuser %}
+                <h3>Welcome Admin {{ user.username }}</h3>
+                <p>Manage products and trainers from your dashboard.</p>
+            {% else %}
+                <h3>Welcome Trainer {{ user.username }}</h3>
+                <p>Catch amazing Pokémon collectibles and merchandise.</p>
+            {% endif %}
+
+        {% else %}
+            <h3>Please Sign In or Create an Account</h3>
+        {% endif %}
+
+    </section>
+    
+
+    <!-- SUMMER SPECIALS -->
+    <section class="summer-section">
+
+        <div class="overlay">
+            <h2>Summer Specials Are Now Available!</h2>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'viewitems' %}">
+                    <button>Shop Now</button>
+                </a>
+            {% else %}
+                <a href="{% url 'signin' %}">
+                    <button>Sign In To Shop</button>
+                </a>
+            {% endif %}
+        </div>
+
+    </section>
+
+    <!-- LAST SEASON -->
+    <section class="season-section">
+
+        <div class="overlay">
+            <h2>Last Season Collectibles</h2>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'viewitems' %}">
+                    <button>Shop Now</button>
+                </a>
+            {% else %}
+                <a href="{% url 'signin' %}">
+                    <button>Sign In To Shop</button>
+                </a>
+            {% endif %}
+        </div>
+
+    </section>
+
+</body>
+</html>

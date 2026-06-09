@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+/* ==========================================================================
+   ❤️ WISHLIST PAGE SPECIFIC
+   ========================================================================== */
+.wishlist-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url("../images/viewitems.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.wishlist-page h1 {
+    color: #e63946;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px black;
+}
+
+.wishlist-page h2 {
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* HORIZONTAL DISPLAY ROW FOR CARDS */
+.wishlist-page .product-card {
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.wishlist-page .product-card h2 {
+    color: #2a75bb;
+    margin: 0;
+    font-size: 22px;
+}
+
+.wishlist-page .product-card p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* BUTTONS */
+.wishlist-page .delete-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #d62828;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    width: 100%;
+    text-align: center;
+}
+
+.wishlist-page .delete-btn:hover {
+    background: #9d0208;
+}
+
+.wishlist-page .cart-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ffcb05;
+    color: #2a75bb;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    width: 100%;
+    text-align: center;
+}
+
+.wishlist-page .cart-btn:hover {
+    background: #2a75bb;
+    color: white;
+}
+
+.wishlist-page .view-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: white;
+    color: #2a75bb;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.wishlist-page .view-btn:hover {
+    background: #ffcb05;
+    color: #2a75bb;
+    transform: scale(1.05);
+}

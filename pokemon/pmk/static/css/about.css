@@ -1,0 +1,129 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+.pokemon-logo{
+    display:block;
+
+    margin:auto;
+
+    height:120px;
+    width:auto;
+
+    margin-bottom:20px;
+}
+
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("../images/pokemon-about-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.about-container{
+
+    width:900px;
+    max-width:95%;
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ffcb05;
+
+    font-size:60px;
+
+    margin-bottom:30px;
+
+    text-shadow:
+    3px 3px #2a75bb,
+    6px 6px rgba(0,0,0,0.4);
+}
+
+.about-card{
+
+    background:rgba(255,255,255,0.95);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    border:5px solid #ffcb05;
+
+    box-shadow:
+    0 0 25px rgba(255,203,5,0.7),
+    0 0 45px rgba(42,117,187,0.4);
+
+    transition:0.3s;
+}
+
+.about-card:hover{
+
+    transform:translateY(-5px);
+}
+
+.about-card p{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#333;
+
+    margin-bottom:20px;
+}
+
+.about-card strong{
+
+    color:#d62828;
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:40px;
+    }
+
+    .about-card{
+        padding:25px;
+    }
+
+    .about-card p{
+        font-size:16px;
+    }
+}
+body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("../images/abouts.webp");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}

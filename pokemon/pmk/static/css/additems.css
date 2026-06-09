@@ -1,0 +1,181 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url("../images/pokemon-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+form{
+    width:500px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 25px rgba(255,203,5,0.6),
+    0 0 50px rgba(42,117,187,0.3);
+}
+
+h1{
+    position:absolute;
+    top:50px;
+
+    color:#ffcb05;
+
+    font-size:42px;
+
+    text-shadow:
+    3px 3px #2a75bb,
+    5px 5px rgba(0,0,0,0.4);
+}
+
+label{
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#2a75bb;
+
+    font-size:17px;
+    font-weight:bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"]{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    border:2px solid #2a75bb;
+
+    border-radius:10px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus{
+
+    border-color:#ffcb05;
+
+    box-shadow:0 0 15px rgba(255,203,5,0.7);
+}
+
+input[type="submit"]{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#ffcb05;
+
+    color:#2a75bb;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+input[type="submit"]:hover{
+
+    background:#2a75bb;
+
+    color:white;
+
+    transform:scale(1.03);
+}
+
+form:hover{
+    transform:translateY(-5px);
+    transition:0.3s;
+}
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("../images/additems.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+/* Product Image Upload Field */
+
+input[type="file"]{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    border:2px solid #2a75bb;
+
+    border-radius:10px;
+
+    background:white;
+
+    color:#2a75bb;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+input[type="file"]:hover{
+
+    border-color:#ffcb05;
+
+    box-shadow:0 0 15px rgba(255,203,5,0.7);
+}
+
+input[type="file"]:focus{
+
+    border-color:#ffcb05;
+
+    box-shadow:0 0 15px rgba(255,203,5,0.7);
+}

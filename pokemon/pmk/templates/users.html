@@ -1,0 +1,28 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     
+
+<link rel="stylesheet" href="{% static 'css/members.css' %}">
+</head>
+<body>
+    <h1>members</h1>
+    <table>
+        <tr>
+            <td><b>Name</b></td>
+            <td><b>Age</b></td>
+            <td><b>Email</b></td>
+        </tr>
+        {% for x in data %}
+        <tr>
+            <td>{{ x.name }}</td>
+            <td>{{ x.age }}</td>
+            <td>{{ x.email }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,87 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("../images/pokemon-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.product-container{
+
+    display:flex;
+
+    gap:40px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    max-width:1000px;
+
+    box-shadow:
+    0 0 25px rgba(255,203,5,0.8),
+    0 0 45px rgba(42,117,187,0.5);
+}
+
+.product-container img{
+
+    width:350px;
+
+    height:350px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+}
+
+.product-info{
+
+    flex:1;
+}
+
+.product-info h1{
+
+    color:#d62828;
+
+    margin-bottom:20px;
+}
+
+.product-info h2{
+
+    color:#2a75bb;
+
+    margin-bottom:20px;
+}
+
+.product-info p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+}

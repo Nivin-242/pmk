@@ -1,0 +1,79 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    padding:40px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("../images/dashboard.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ffcb05;
+
+    font-size:55px;
+
+    margin-bottom:40px;
+
+    text-shadow:
+    3px 3px #2a75bb,
+    6px 6px rgba(0,0,0,0.4);
+}
+
+.dashboard-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+}
+
+.card{
+
+    width:300px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 20px rgba(255,203,5,0.8),
+    0 0 40px rgba(42,117,187,0.5);
+}
+
+.card h2{
+
+    color:#2a75bb;
+
+    margin-bottom:15px;
+}
+
+.card p{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#d62828;
+}

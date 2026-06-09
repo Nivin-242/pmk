@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Wishlist</title>
+    <link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+</head>
+<body class="wishlist-page">
+
+<h1>Your Wishlist ❤️</h1>
+
+{% if wishlist %}
+
+    {% for id, item in wishlist.items %}
+
+        <div class="product-card">
+
+            <h2>{{ item.name }}</h2>
+
+            <p>Price: ₹{{ item.price }}</p>
+
+            <a href="{% url 'remove_from_wishlist' id %}" class="delete-btn">
+                Remove ❌
+            </a>
+
+            <!-- OPTIONAL: move to cart button -->
+            <a href="{% url 'add_to_cart' id %}" class="cart-btn">
+                Move to Cart 🛒
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <h2>Your wishlist is empty 💔</h2>
+
+{% endif %}
+
+<a href="{% url 'viewitems' %}" class="view-btn">
+    Continue Shopping
+</a>
+
+</body>
+</html>

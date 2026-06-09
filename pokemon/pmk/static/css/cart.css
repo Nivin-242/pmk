@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+/* ==========================================================================
+   🛒 CART PAGE SPECIFIC
+   ========================================================================== */
+.cart-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url("../images/viewitems.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-page h1 {
+    color: #ffcb05;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 3px 3px #2a75bb;
+}
+
+.cart-page h2 {
+    color: white;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* GRAND TOTAL HIGHLIGHT */
+.cart-page h2:has-text("Grand Total") {
+    background: #2a75bb;
+    padding: 15px 30px;
+    border-radius: 12px;
+    border: 2px solid #ffcb05;
+}
+
+/* LIST COMPACT STYLE FOR CART */
+.cart-page .product-card {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.cart-page .product-card h2 {
+    color: #333;
+    text-align: left;
+    margin: 0;
+    font-size: 20px;
+}
+
+.cart-page .product-card p {
+    color: #555;
+    font-size: 15px;
+}
+
+/* LAYOUT FIX FOR REMOVE BUTTON INSIDE GRID */
+.cart-page .delete-btn {
+    grid-column: span 3;
+    text-align: center;
+    background: #e63946;
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.cart-page .delete-btn:hover {
+    background: #d62828;
+}
+
+.cart-page .view-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #ffcb05;
+    color: #2a75bb;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cart-page .view-btn:hover {
+    background: #2a75bb;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* RESPONSIVE RESPONSIVENESS FOR THE TABLE CARD */
+@media(max-width: 600px) {
+    .cart-page .product-card {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+    .cart-page .product-card h2 { text-align: center; }
+    .cart-page .delete-btn { width: 100%; }
+}
