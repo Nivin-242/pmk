@@ -10,23 +10,24 @@
 
 <h1>Your Wishlist ❤️</h1>
 
-{% if wishlist %}
+{% if wishlist_items %}
 
-    {% for id, item in wishlist.items %}
+    {% for item in wishlist_items %}
 
         <div class="product-card">
 
-            <h2>{{ item.name }}</h2>
+            <h2>{{ item.product.name }}</h2>
 
-            <p>Price: ₹{{ item.price }}</p>
+            <p>Price: ₹{{ item.product.price }}</p>
 
-            <a href="{% url 'remove_from_wishlist' id %}" class="delete-btn">
-                Remove ❌
+            <a href="{% url 'remove_from_wishlist' item.product.id %}"
+               class="delete-btn">
+               Remove ❌
             </a>
 
-            <!-- OPTIONAL: move to cart button -->
-            <a href="{% url 'add_to_cart' id %}" class="cart-btn">
-                Move to Cart 🛒
+            <a href="{% url 'add_to_cart' item.product.id %}"
+               class="cart-btn">
+               Move to Cart 🛒
             </a>
 
         </div>
@@ -39,8 +40,9 @@
 
 {% endif %}
 
-<a href="{% url 'viewitems' %}" class="view-btn">
-    Continue Shopping
+<a href="{% url 'viewitems' %}"
+   class="view-btn">
+   Continue Shopping
 </a>
 
 </body>

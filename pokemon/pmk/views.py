@@ -1,15 +1,23 @@
 from django.shortcuts import render,redirect
-from . models import products,register
+from . models import products,register,Order,OrderItem,Cart,Wishlist
 from .forms import Registerform,Loginform
 from django.contrib.auth import authenticate,login,logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
+import matplotlib
+matplotlib.use('Agg')
+
+import matplotlib.pyplot as plt
+
+from io import BytesIO
+import base64
+
 
 # Create your views here.
 def home(request):
     return render(request,'home.html')
-def list(request):
-    return render(request,'list.html')
+def users(request):
+    return render(request,'users.html')
 def about(request):
     return render(request,'about.html')
 def explore(request):
@@ -148,7 +156,7 @@ def productdetail(request, id):
 # 🛒 CART FUNCTIONALITY
 # =========================
 
-def add_to_cart(request, product_id):
+#def add_to_cart(request, product_id):
     product = get_object_or_404(products, id=product_id)
 
     cart = request.session.get('cart', {})
@@ -169,7 +177,7 @@ def add_to_cart(request, product_id):
     return redirect('viewitems')
 
 
-def view_cart(request):
+#def view_cart(request):
     cart = request.session.get('cart', {})
     total = 0
 
@@ -182,7 +190,7 @@ def view_cart(request):
     })
 
 
-def remove_from_cart(request, product_id):
+#def remove_from_cart(request, product_id):
     cart = request.session.get('cart', {})
     pid = str(product_id)
 
@@ -199,7 +207,7 @@ def remove_from_cart(request, product_id):
 # ❤️ WISHLIST FUNCTIONALITY
 # =========================
 
-def add_to_wishlist(request, product_id):
+#def add_to_wishlist(request, product_id):
     product = get_object_or_404(products, id=product_id)
 
     wishlist = request.session.get('wishlist', {})
@@ -217,7 +225,7 @@ def add_to_wishlist(request, product_id):
     return redirect('viewitems')
 
 
-def view_wishlist(request):
+#def view_wishlist(request):
     wishlist = request.session.get('wishlist', {})
 
     return render(request, 'wishlist.html', {
@@ -225,7 +233,7 @@ def view_wishlist(request):
     })
 
 
-def remove_from_wishlist(request, product_id):
+#def remove_from_wishlist(request, product_id):
     wishlist = request.session.get('wishlist', {})
     pid = str(product_id)
 
@@ -237,5 +245,392 @@ def remove_from_wishlist(request, product_id):
 
     return redirect('view_wishlist')
 
+#def checkout(request):
 
+    cart = request.session.get('cart', {})
 
+    if not cart:
+        return redirect('cart')
+
+    total = 0
+
+    for item in cart.values():
+        total += float(item['price']) * item['quantity']
+
+    order = Order.objects.create(
+        user=request.user,
+        total_amount=total
+    )
+
+    for product_id, item in cart.items():
+
+        product = products.objects.get(id=product_id)
+
+        OrderItem.objects.create(
+            order=order,
+            product=product,
+            quantity=item['quantity']
+        )
+
+    request.session['cart'] = {}
+
+    return redirect('my_orders')
+
+def my_orders(request):
+
+    orders = Order.objects.filter(
+        user=request.user
+    ).order_by('-created_at')
+
+    return render(
+        request,
+        'orders.html',
+        {'orders': orders}
+    )
+@login_required
+#def view_orders(request):
+
+#    if not request.user.is_staff:
+#        return redirect('home')
+
+#    orders = Order.objects.all().order_by('-created_at')
+
+#    return render(
+#        request,
+#        'view_orders.html',
+ #       {'orders': orders}
+ #   )
+def view_orders(request):
+
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        return redirect('home')
+
+    orders = Order.objects.all().order_by('-created_at')
+
+    return render(
+        request,
+        'view_orders.html',
+        {
+            'orders': orders
+        }
+    )
+
+#.........................................
+def add_to_cart(request, product_id):
+
+    product = get_object_or_404(products, id=product_id)
+
+    cart_item, created = Cart.objects.get_or_create(
+        user=request.user,
+        product=product
+    )
+
+    if not created:
+        cart_item.quantity += 1
+        cart_item.save()
+
+    return redirect('viewitems')
+def view_cart(request):
+
+    cart_items = Cart.objects.filter(user=request.user)
+
+    total = 0
+
+    for item in cart_items:
+        total += item.product.price * item.quantity
+
+    return render(
+        request,
+        'cart.html',
+        {
+            'cart_items': cart_items,
+            'total': total
+        }
+    )
+def remove_from_cart(request, product_id):
+
+    Cart.objects.filter(
+        user=request.user,
+        product_id=product_id
+    ).delete()
+
+    return redirect('view_cart')
+def add_to_wishlist(request, product_id):
+
+    product = get_object_or_404(products, id=product_id)
+
+    Wishlist.objects.get_or_create(
+        user=request.user,
+        product=product
+    )
+
+    return redirect('viewitems')
+def view_wishlist(request):
+
+    wishlist_items = Wishlist.objects.filter(
+        user=request.user
+    )
+
+    return render(
+        request,
+        'wishlist.html',
+        {
+            'wishlist_items': wishlist_items
+        }
+    )
+def remove_from_wishlist(request, product_id):
+
+    Wishlist.objects.filter(
+        user=request.user,
+        product_id=product_id
+    ).delete()
+
+    return redirect('view_wishlist')
+def checkout(request):
+
+    cart_items = Cart.objects.filter(
+        user=request.user
+    )
+
+    if not cart_items.exists():
+        return redirect('view_cart')
+
+    total = 0
+
+    for item in cart_items:
+        total += item.product.price * item.quantity
+
+    order = Order.objects.create(
+        user=request.user,
+        total_amount=total
+    )
+
+    for item in cart_items:
+
+        OrderItem.objects.create(
+            order=order,
+            product=item.product,
+            quantity=item.quantity
+        )
+
+    cart_items.delete()
+
+    return redirect('my_orders')
+
+def sales_dashboard(request):
+
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        return redirect('home')
+
+    # -------------------------
+    # PRODUCT SALES GRAPH
+    # -------------------------
+
+    sales_data = {}
+
+    items = OrderItem.objects.all()
+
+    for item in items:
+
+        name = item.product.name
+
+        if name not in sales_data:
+            sales_data[name] = 0
+
+        sales_data[name] += item.quantity
+
+    # Sort highest selling first
+    sorted_products = sorted(
+        sales_data.items(),
+        key=lambda x: x[1],
+        reverse=True
+    )
+
+    product_names = [p[0] for p in sorted_products]
+    quantities = [p[1] for p in sorted_products]
+
+    plt.style.use('seaborn-v0_8')
+
+    plt.figure(figsize=(12,6))
+
+    bars = plt.bar(
+        product_names,
+        quantities,
+        color='#ffcb05',
+        edgecolor='#2a75bb',
+        linewidth=2
+    )
+
+    plt.title(
+        "🏆 Top Selling Pokémon Products",
+        fontsize=18,
+        fontweight='bold'
+    )
+
+    plt.xlabel(
+        "Products",
+        fontsize=12,
+        fontweight='bold'
+    )
+
+    plt.ylabel(
+        "Units Sold",
+        fontsize=12,
+        fontweight='bold'
+    )
+
+    plt.xticks(
+        rotation=30,
+        ha='right',
+        fontsize=8
+    )
+
+    plt.grid(
+        axis='y',
+        linestyle='--',
+        alpha=0.5
+    )
+
+    # Show values above bars
+    for bar in bars:
+
+        height = bar.get_height()
+
+        plt.text(
+            bar.get_x() + bar.get_width()/2,
+            height + 0.05,
+            str(int(height)),
+            ha='center',
+            fontweight='bold'
+        )
+
+    buffer = BytesIO()
+
+    plt.tight_layout()
+    plt.savefig(buffer, format='png')
+    buffer.seek(0)
+
+    product_graph = base64.b64encode(
+        buffer.getvalue()
+    ).decode()
+
+    plt.close()
+
+    # -------------------------
+    # SALES TREND GRAPH
+    # -------------------------
+
+    dates = []
+    totals = []
+
+    orders = Order.objects.all().order_by('created_at')
+
+    for order in orders:
+
+        dates.append(
+            order.created_at.strftime("%d-%m")
+        )
+
+        totals.append(
+            float(order.total_amount)
+        )
+
+    plt.style.use('seaborn-v0_8')
+
+    plt.figure(figsize=(12,6))
+
+    plt.plot(
+        dates,
+        totals,
+        marker='o',
+        linewidth=3,
+        color='#2a75bb'
+    )
+
+    plt.fill_between(
+        dates,
+        totals,
+        alpha=0.3,
+        color='#ffcb05'
+    )
+
+    plt.title(
+        "📈 Overall Sales Trend",
+        fontsize=18,
+        fontweight='bold'
+    )
+
+    plt.xlabel(
+        "Date",
+        fontsize=12,
+        fontweight='bold'
+    )
+
+    plt.ylabel(
+        "Revenue (₹)",
+        fontsize=12,
+        fontweight='bold'
+    )
+
+    plt.grid(
+        linestyle='--',
+        alpha=0.5
+    )
+
+    plt.xticks(rotation=30)
+
+    buffer = BytesIO()
+
+    plt.tight_layout()
+    plt.savefig(buffer, format='png')
+    buffer.seek(0)
+
+    sales_graph = base64.b64encode(
+        buffer.getvalue()
+    ).decode()
+
+    plt.close()
+
+    # -------------------------
+    # STATS
+    # -------------------------
+
+    total_orders = Order.objects.count()
+
+    total_revenue = sum(
+        order.total_amount
+        for order in Order.objects.all()
+    )
+
+    total_products_sold = sum(
+        item.quantity
+        for item in OrderItem.objects.all()
+    )
+
+    context = {
+        'product_graph': product_graph,
+        'sales_graph': sales_graph,
+        'total_orders': total_orders,
+        'total_revenue': total_revenue,
+        'total_products_sold': total_products_sold,
+    }
+
+    return render(
+        request,
+        'sales_dashboard.html',
+        context
+    )
+
+    
+
+def home(request):
+
+    featured_products = products.objects.all()[:4]
+
+    return render(
+        request,
+        "home.html",
+        {
+            "featured_products": featured_products
+        }
+    )

@@ -102,3 +102,33 @@ body{
     background-repeat:no-repeat;
     background-attachment:fixed;
 }
+
+.btn-container{
+    margin-top:30px;
+    margin-bottom: 20px;
+    text-align:center;
+}
+
+.back-btn{
+    display:inline-block;
+
+    padding:12px 25px;
+
+    background:#ffcb05;
+    color:#2a75bb;
+
+    text-decoration:none;
+    font-weight:bold;
+
+    border-radius:12px;
+    border:2px solid #2a75bb;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#2a75bb;
+    color:#ffcb05;
+
+    transform:translateY(-3px);
+}

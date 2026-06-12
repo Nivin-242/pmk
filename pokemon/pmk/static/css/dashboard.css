@@ -77,3 +77,47 @@ h1{
 
     color:#d62828;
 }
+
+
+.btn-container{
+    text-align:center;
+    margin-top:30px;
+    margin-bottom:20px;
+}
+
+.back-btn{
+
+    display:inline-block;
+
+    padding:14px 30px;
+
+    background:#ffcb05;
+
+    color:#2a75bb;
+
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:bold;
+
+    border-radius:12px;
+
+    border:2px solid #2a75bb;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.3);
+
+    transition:all 0.3s ease;
+}
+
+.back-btn:hover{
+
+    background:#2a75bb;
+
+    color:#ffcb05;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 6px 15px rgba(0,0,0,0.4);
+}

@@ -1,120 +1,121 @@
-/* =========================
-   CART PAGE CONTAINER
-========================= */
-.cart-page {
-    min-height: 100vh;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #ffcb05, #3b4cca);
-    font-family: Arial, sans-serif;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
 }
 
-/* =========================
-   TITLE
-========================= */
-.cart-page h1 {
-    text-align: center;
-    color: white;
-    font-size: 42px;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
-    margin-bottom: 30px;
+body{
+    min-height:100vh;
+    padding:40px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("../images/viewusers.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
 }
 
-/* =========================
-   PRODUCT CARD
-========================= */
-.cart-page .product-card {
-    width: 80%;
-    max-width: 900px;
-    margin: 15px auto;
+h2{
+    text-align:center;
 
-    background: rgba(255, 255, 255, 0.95);
-    padding: 18px 22px;
-    border-radius: 16px;
+    color:#ffcb05;
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-size:50px;
 
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom:30px;
+
+    text-shadow:
+    3px 3px #2a75bb,
+    5px 5px rgba(0,0,0,0.4);
 }
 
-.cart-page .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+ul{
+    width:85%;
+    margin:auto;
+    list-style:none;
+
+    background:white;
+
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:
+    0 0 20px rgba(255,203,5,0.8),
+    0 0 40px rgba(42,117,187,0.4);
 }
 
-/* =========================
-   TEXT INSIDE CARD
-========================= */
-.cart-page .product-card h2 {
-    color: #2b2d42;
-    margin-bottom: 5px;
-    font-size: 20px;
+li{
+    padding:18px 25px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    border-bottom:1px solid #ddd;
+
+    transition:0.2s;
 }
 
-.cart-page .product-card p {
-    color: #444;
-    margin: 0;
-    font-size: 14px;
+li:nth-child(even){
+    background:#f8f8f8;
 }
 
-/* =========================
-   BUTTON BASE STYLE
-========================= */
-.cart-page button {
-    border: none;
-    padding: 8px 14px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.2s ease;
+li:nth-child(odd){
+    background:white;
 }
 
-/* =========================
-   DELETE BUTTON
-========================= */
-.cart-page .delete-btn {
-    background: #e63946;
-    color: white;
+li:hover{
+    background:#fff4c2;
+    transform:scale(1.01);
 }
 
-.cart-page .delete-btn:hover {
-    background: #c92a36;
-    transform: scale(1.05);
+li:last-child{
+    border-bottom:none;
 }
 
-/* =========================
-   TOTAL SECTION
-========================= */
-.cart-total {
-    text-align: center;
-    color: white;
-    font-size: 26px;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
-    margin-top: 20px;
+
+.btn-container{
+    text-align:center;
+    margin-top:30px;
+    margin-bottom:20px;
 }
 
-/* =========================
-   BACK BUTTON
-========================= */
-.view-btn {
-    display: block;
-    width: fit-content;
-    margin: 25px auto;
-    padding: 10px 18px;
+.back-btn{
 
-    background: white;
-    color: #3b4cca;
+    display:inline-block;
 
-    border-radius: 10px;
-    font-weight: bold;
-    text-decoration: none;
+    padding:14px 30px;
 
-    transition: all 0.2s ease;
+    background:#ffcb05;
+
+    color:#2a75bb;
+
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:bold;
+
+    border-radius:12px;
+
+    border:2px solid #2a75bb;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.3);
+
+    transition:all 0.3s ease;
 }
 
-.view-btn:hover {
-    background: #f1f1f1;
-    transform: scale(1.05);
+.back-btn:hover{
+
+    background:#2a75bb;
+
+    color:#ffcb05;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 6px 15px rgba(0,0,0,0.4);
 }

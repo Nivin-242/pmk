@@ -99,20 +99,36 @@
 }
 
 .wishlist-page .view-btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 30px;
-    background: white;
-    color: #2a75bb;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: bold;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: 0.3s;
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:12px 30px;
+
+    background:#ffcb05;
+    color:#2a75bb;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    border:2px solid #2a75bb;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.3);
+
+    transition:0.3s;
 }
 
 .wishlist-page .view-btn:hover {
-    background: #ffcb05;
-    color: #2a75bb;
-    transform: scale(1.05);
+
+    background:#2a75bb;
+    color:#ffcb05;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 0 15px rgba(255,203,5,0.7);
 }

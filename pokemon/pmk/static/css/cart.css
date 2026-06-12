@@ -114,3 +114,20 @@
     .cart-page .product-card h2 { text-align: center; }
     .cart-page .delete-btn { width: 100%; }
 }
+
+.cart-page .checkout-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    background:#28a745;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.cart-page .checkout-btn:hover{
+    background:#218838;
+    transform:scale(1.05);
+}

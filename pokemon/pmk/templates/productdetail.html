@@ -25,6 +25,22 @@
         <p>{{ product.details }}</p>
 
         <h3>Added: {{ product.added }}</h3>
+        {% if not request.user.is_superuser %}
+
+<div class="action-buttons">
+
+    <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+        Add to Cart 🛒
+    </a>
+
+    <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">
+        ♥ Wishlist
+    </a>
+
+</div>
+
+{% endif %}
+         
 
     </div>
 

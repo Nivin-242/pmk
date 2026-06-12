@@ -1,0 +1,84 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:40px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("../images/1.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+h1{
+    text-align:center;
+    color:#ffcb05;
+    margin-bottom:30px;
+    font-size:50px;
+
+    text-shadow:
+    3px 3px 0 #2a75bb;
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.4);
+}
+
+.orders-table th{
+    background:#2a75bb;
+    color:#ffcb05;
+
+    padding:15px;
+    font-size:18px;
+}
+
+.orders-table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.orders-table tr:hover{
+    background:#f5f5f5;
+}
+
+.btn-container{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back-btn{
+    text-decoration:none;
+
+    background:#ffcb05;
+    color:#2a75bb;
+
+    padding:12px 25px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#2a75bb;
+    color:#ffcb05;
+}

@@ -7,7 +7,40 @@
     box-sizing: border-box;
     font-family: 'Trebuchet MS', sans-serif;
 }
+.btn-container{
+    text-align:center;
+    margin-top:30px;
+    margin-bottom:20px;
+}
 
+.back-btn{
+
+    display:inline-block;
+
+    padding:14px 100px;
+
+    background:#ffcb05;
+    color:#2a75bb;
+
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:bold;
+
+    border-radius:12px;
+
+    border:2px solid #2a75bb;
+
+    transition:all 0.3s ease;
+}
+
+.back-btn:hover{
+
+    background:#2a75bb;
+    color:#ffcb05;
+
+    transform:translateY(-3px);
+}
 /* ==========================================================================
    🌌 VIEW ITEMS PAGE SPECIFIC
    ========================================================================== */

@@ -6,7 +6,7 @@ from django.conf.urls.static import static
 
 urlpatterns=[
     path('',views.home,name='home'),
-    path('list/',views.list,name='list'),
+    path('uers/',views.users,name='users'),
     path('additems/',views.additems,name='additems'),
     path('viewitems/',views.viewitems,name='viewitems'),
     path('signup/',views.signup,name='signup'),
@@ -28,6 +28,10 @@ path('remove-from-cart/<int:product_id>/', views.remove_from_cart, name='remove_
 path('wishlist/', views.view_wishlist, name='view_wishlist'),
 path('add-to-wishlist/<int:product_id>/', views.add_to_wishlist, name='add_to_wishlist'),
 path('remove-from-wishlist/<int:product_id>/', views.remove_from_wishlist, name='remove_from_wishlist'),
+path('checkout/', views.checkout, name='checkout'),
+path('orders/', views.my_orders, name='my_orders'),
+path('view-orders/',views.view_orders,name='view_orders'),
+path('sales-dashboard/',views.sales_dashboard,name='sales_dashboard'),
 
 ]
 if settings.DEBUG:

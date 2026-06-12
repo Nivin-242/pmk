@@ -1,0 +1,147 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:40px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)
+    ),
+    url("../images/dashboard.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+}
+
+h1{
+    text-align:center;
+    font-size:55px;
+    color:#ffcb05;
+
+    margin-bottom:40px;
+
+    text-shadow:
+        3px 3px 0 #2a75bb,
+        6px 6px 10px rgba(0,0,0,0.5);
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+
+    margin-bottom:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    border:2px solid #ffcb05;
+
+    border-radius:20px;
+
+    width:250px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:
+        0 0 20px rgba(255,203,5,0.3);
+}
+
+.card h2{
+    color:#ffcb05;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:34px;
+    font-weight:bold;
+}
+
+.graph-box{
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    border:2px solid #2a75bb;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:35px;
+
+    box-shadow:
+        0 0 25px rgba(42,117,187,0.4);
+}
+
+.graph-box h2{
+    text-align:center;
+
+    color:#ffcb05;
+
+    margin-bottom:20px;
+
+    font-size:30px;
+}
+
+.graph-box img{
+    width:100%;
+    border-radius:12px;
+    background:white;
+}
+
+.btn-container{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back-btn{
+    display:inline-block;
+
+    padding:14px 30px;
+
+    background:#ffcb05;
+    color:#2a75bb;
+
+    text-decoration:none;
+
+    border-radius:12px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#2a75bb;
+    color:#ffcb05;
+
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:40px;
+    }
+
+    .card{
+        width:100%;
+    }
+}

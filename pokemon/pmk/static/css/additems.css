@@ -5,21 +5,7 @@
     font-family:'Trebuchet MS', sans-serif;
 }
 
-body{
-    min-height:100vh;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    background:
-    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
-    url("../images/pokemon-bg.jpg");
-
-    background-size:cover;
-    background-position:center;
-    background-attachment:fixed;
-}
 
 form{
     width:500px;
@@ -36,16 +22,18 @@ form{
 }
 
 h1{
-    position:absolute;
-    top:50px;
-
     color:#ffcb05;
-
-    font-size:42px;
+    font-size:48px;
+    margin-bottom:25px;
+    text-align:center;
+    letter-spacing:2px;
 
     text-shadow:
-    3px 3px #2a75bb,
-    5px 5px rgba(0,0,0,0.4);
+    -3px -3px 0 #2a75bb,
+     3px -3px 0 #2a75bb,
+    -3px  3px 0 #2a75bb,
+     3px  3px 0 #2a75bb,
+     6px  6px 12px rgba(0,0,0,0.5);
 }
 
 label{
@@ -126,8 +114,12 @@ body{
     min-height:100vh;
 
     display:flex;
+    flex-direction:column;
+
     justify-content:center;
     align-items:center;
+
+    padding:40px;
 
     background:
     linear-gradient(
@@ -178,4 +170,35 @@ input[type="file"]:focus{
     border-color:#ffcb05;
 
     box-shadow:0 0 15px rgba(255,203,5,0.7);
+}
+
+
+.btn-container{
+    margin-top:30px;
+    margin-bottom: 20px;
+    text-align:center;
+}
+
+.back-btn{
+    display:inline-block;
+
+    padding:12px 25px;
+
+    background:#ffcb05;
+    color:#2a75bb;
+
+    text-decoration:none;
+    font-weight:bold;
+
+    border-radius:12px;
+    border:2px solid #2a75bb;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#2a75bb;
+    color:#ffcb05;
+
+    transform:translateY(-3px);
 }

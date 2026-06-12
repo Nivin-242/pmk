@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -10,41 +11,130 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+<div id="loader">
+    <div class="pokeball"></div>
+</div>
+<div id="pikachu-popup">
 
+    <div class="speech-bubble">
+
+        {% if user.is_authenticated %}
+            Hello {{ user.username }}!
+        {% else %}
+            Welcome Trainer!
+        {% endif %}
+
+    </div>
+
+    <img src="{% static 'images/newnew.png' %}" alt="Pikachu">
+
+</div>
     <!-- NAVBAR -->
-    <nav class="navbar">
+  
+<nav class="navbar">
 
-        <div class="nav-left">
-            <img src="{% static 'images/pokemon-23.svg' %}" class="logo">
+    <div class="nav-left">
 
+        <img src="{% static 'images/pokemon-23.svg' %}" alt="Pokemon Logo" class="logo">
+
+        
+        
+
+        {% if request.user.is_authenticated %}
+
+            {% if request.user.is_superuser %}
+
+                <a href="{% url 'additems' %}">Add Products</a>
+                <a href="{% url 'viewitems' %}">View Products</a>
+                <a href="{% url 'viewusers' %}">View Users</a>
+                <a href="{% url 'view_orders' %}">All Orders</a>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'sales_dashboard' %}">Sales Dashboard</a>
+                
+
+            {% else %}
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'explore' %}">Explore</a>
+                <a href="{% url 'viewitems' %}">Shop</a>
+                <a href="{% url 'view_wishlist' %}">Wishlist</a>
+                <a href="{% url 'view_cart' %}">Cart</a>
+                <a href="{% url 'my_orders' %}">My Orders</a>
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+
+            {% endif %}
+
+        {% else %}
             <a href="{% url 'home' %}">Home</a>
             <a href="{% url 'explore' %}">Explore</a>
             <a href="{% url 'about' %}">About Us</a>
             <a href="{% url 'contact' %}">Contact</a>
-            
 
-            {% if user.is_authenticated and user.is_superuser %}
-                <a href="{% url 'viewitems' %}">View Products</a>
-                <a href="{% url 'additems' %}">Add Products</a>
-                <a href="{% url 'viewusers' %}">View Users</a>
-                <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% endif %}
 
-            {% endif %}
+    </div>
+
+    <div class="nav-right">
+
+        {% if request.user.is_authenticated %}
+
+            <span class="welcome-text">
+                Welcome, {{ request.user.username }}
+            </span>
+
+            <a href="{% url 'signout' %}" class="auth-btn">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'signin' %}" class="auth-btn">
+                Sign In
+            </a>
+
+            <a href="{% url 'signup' %}" class="auth-btn signup-btn">
+                Sign Up
+            </a>
+
+        {% endif %}
+
+    </div></nav>
+
+
+
+    <section class="pokemon-slider">
+
+    <div class="slide active">
+        <img src="{% static 'images/slider-rare.jpg' %}">
+        <div class="slide-text">
+            Catch Rare Pokémon!
         </div>
+    </div>
 
-        <div class="nav-right">
-            {% if user.is_authenticated %}
-                <a href="{% url 'viewitems' %}">Shop</a>
-                <a href="{% url 'view_cart' %}">🛒 Cart</a>
-                <a href="{% url 'view_wishlist' %}">❤️ Wishlist</a>
-                <a href="{% url 'signout' %}">Logout</a>
-            {% else %}
-                <a href="{% url 'signin' %}">Sign In</a>
-                <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
-            {% endif %}
+    <div class="slide">
+        <img src="{% static 'images/slider-cards.png' %}">
+        <div class="slide-text">
+            Summer Card Collection
         </div>
+    </div>
 
-    </nav>
+    <div class="slide">
+        <img src="{% static 'images/slider-leg.png' %}">
+        <div class="slide-text">
+            Legendary Pokémon Available
+        </div>
+    </div>
+    <button class="prev" onclick="changeSlide(-1)">❮</button>
+    <button class="next" onclick="changeSlide(1)">❯</button>
+
+</section>
+
+
+
+
+
+
+
 
     <!-- WELCOME SECTION -->
     <section class="welcome-section">
@@ -66,7 +156,86 @@
         {% endif %}
 
     </section>
+   
+  
+
+<section class="featured-products">
+
+    <h2>Featured Pokémon Products</h2>
+
+    <div class="product-grid">
+
+        {% for product in featured_products %}
+
+        <div class="product-card">
+
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+            <h3>{{ product.name }}</h3>
+
+            <p>₹{{ product.price }}</p>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'viewitems' %}">
+                    <button>View Product</button>
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'signin' %}">
+                    <button>Sign In To View</button>
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'viewitems' %}" class="view-all-btn">
+            View All Products
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'signin' %}" class="view-all-btn">
+            Sign In To Shop
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+
+
+
+
+
+<section class="features">
+
+    <div class="feature-card">
+        ⚡ Fast Delivery
+    </div>
+
+    <div class="feature-card">
+        🎁 Exclusive Merchandise
+    </div>
+
+    <div class="feature-card">
+        🔥 Limited Edition Cards
+    </div>
+
+</section>
     
+
+
+
 
     <!-- SUMMER SPECIALS -->
     <section class="summer-section">
@@ -105,6 +274,73 @@
         </div>
 
     </section>
+
+
+
+   <script>
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function displaySlide(index){
+
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+}
+
+function changeSlide(direction){
+
+    currentSlide += direction;
+
+    if(currentSlide >= slides.length){
+        currentSlide = 0;
+    }
+
+    if(currentSlide < 0){
+        currentSlide = slides.length - 1;
+    }
+
+    displaySlide(currentSlide);
+}
+
+setInterval(() => {
+    changeSlide(1);
+}, 4000);
+
+displaySlide(currentSlide);
+
+
+
+</script>
+<script>
+
+window.addEventListener("load", function(){
+
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+    }, 250);
+
+});
+
+</script>
+<script>
+
+setTimeout(() => {
+
+    const popup = document.getElementById("pikachu-popup");
+
+    popup.style.opacity = "0";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 500);
+
+}, 5000);
+
+</script>
 
 </body>
 </html>

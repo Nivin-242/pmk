@@ -14,6 +14,9 @@
 <body class="items-page">
 
     <h1>Items Currently Available</h1>
+    
+
+
 
     <form method="GET" class="search-form">
 
@@ -28,7 +31,13 @@
             Search
         </button>
 
+
     </form>
+    <div class="btn-container">
+
+    <a href="{% url 'home' %}" class="back-btn">
+         Back Home
+    </a></div>
 
     <div class="products-container">
 
@@ -59,7 +68,7 @@
     <a href="{% url 'productdetail' pro.id %}" class="view-btn">
         View Details
     </a>
-
+    {% if request.user.is_authenticated and not request.user.is_superuser %}
     <!-- 🛒 CART BUTTON -->
     <a href="{% url 'add_to_cart' pro.id %}" class="cart-btn">
         Add to Cart 🛒
@@ -69,6 +78,7 @@
     <a href="{% url 'add_to_wishlist' pro.id %}" class="wishlist-btn">
         ♥ Wishlist
     </a>
+    {% endif %}
 
     {% if user.is_superuser %}
 

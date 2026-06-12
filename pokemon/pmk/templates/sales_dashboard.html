@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Sales Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{% static 'css/sales_dashboard.css' %}">
+
+</head>
+
+<body>
+
+<h1>📊 Sales Dashboard</h1>
+
+<div class="stats">
+
+    
+
+    <div class="card">
+        <h2>Total Orders</h2>
+        <p>{{ total_orders }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Total Revenue</h2>
+        <p>₹{{ total_revenue }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Products Sold</h2>
+        <p>{{ total_products_sold }}</p>
+    </div>
+
+</div>
+
+</div>
+
+<div class="graph-box">
+
+    <h2>Top Selling Products</h2>
+
+    <img
+    src="data:image/png;base64,{{ product_graph }}"
+    alt="Product Graph">
+
+</div>
+
+<div class="graph-box">
+
+    <h2>Overall Sales Trend</h2>
+
+    <img
+    src="data:image/png;base64,{{ sales_graph }}"
+    alt="Sales Graph">
+
+</div>
+
+<div class="btn-container">
+
+    <a href="{% url 'home' %}"
+       class="back-btn">
+
+       Back Home
+
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -74,25 +74,34 @@ body{
 ========================== */
 
 .welcome-section{
-    text-align:center;
-    padding:80px 20px;
+    margin:40px;
+
+    padding:60px 30px;
+
     background:white;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
 }
 
 .welcome-section h1{
-    font-size:50px;
+    font-size:48px;
     color:#2a75bb;
-    margin-bottom:20px;
+    margin-bottom:15px;
 }
 
 .welcome-section h3{
+    font-size:28px;
     color:#444;
-    margin-bottom:10px;
+    margin-bottom:15px;
 }
 
 .welcome-section p{
-    color:#666;
     font-size:18px;
+    color:#666;
 }
 
 /* ==========================
@@ -215,5 +224,343 @@ body{
 
     .overlay h2{
         font-size:35px;
+    }
+     .features{
+        flex-direction:column;
+}}
+
+.welcome-text{
+    display:inline-block;
+
+    padding:10px 18px;
+
+    background:linear-gradient(
+        135deg,
+        #ffcb05,
+        #ffd84d
+    );
+
+    color:#2a75bb;
+
+    font-size:16px;
+    font-weight:bold;
+
+    border:3px solid #2a75bb;
+    border-radius:30px;
+
+    box-shadow:
+    0 4px 10px rgba(0,0,0,0.3);
+
+    text-shadow:
+    1px 1px 2px rgba(255,255,255,0.7);
+
+    transition:0.3s;
+}
+
+.welcome-text:hover{
+    transform:translateY(-2px);
+    box-shadow:
+    0 6px 15px rgba(0,0,0,0.4);
+}
+
+
+
+
+
+
+.pokemon-slider{
+    height:600px;
+
+    margin:40px;
+
+    position:relative;
+    overflow:hidden;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1s ease;
+    inset:0;
+    
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.slide-text{
+    position:absolute;
+    bottom:50px;
+    left:50px;
+
+    color:white;
+    font-size:50px;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px black,
+        0 0 20px black,
+        0 0 30px black;
+}
+
+.prev,
+.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+
+    background:rgba(0,0,0,0.5);
+    color:white;
+
+    border:none;
+    padding:15px 20px;
+
+    cursor:pointer;
+    font-size:28px;
+
+    border-radius:50%;
+    z-index:10;
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+
+.prev:hover,
+.next:hover{
+    background:#ffcb05;
+    color:black;
+}
+
+.features{
+    margin:40px;
+    display:flex;
+    gap:25px;
+}
+
+.feature-card{
+    flex:1;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#2a75bb;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}  
+   
+
+
+
+
+.featured-products{
+    margin:40px;
+    text-align:center;
+}
+
+.featured-products h2{
+    font-size:40px;
+    color:#2a75bb;
+    margin-bottom:30px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+.product-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.product-card h3{
+    margin-top:15px;
+    color:#333;
+}
+
+.product-card p{
+    color:#2a75bb;
+    font-size:20px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.product-card button{
+    background:#ffcb05;
+    color:#2a75bb;
+
+    border:none;
+    border-radius:8px;
+
+    padding:10px 20px;
+
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.view-all-btn{
+    display:inline-block;
+
+    margin-top:30px;
+    padding:12px 25px;
+
+    background:#2a75bb;
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.view-all-btn:hover{
+    background:#1d4f80;
+}
+
+
+
+#loader{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.pokeball{
+    width:80px;
+    height:80px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(to bottom,
+    #ff0000 50%,
+    #ffffff 50%);
+
+    border:4px solid black;
+
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+#pikachu-popup{
+    position:fixed;
+
+    bottom:20px;
+    right:20px;
+
+    z-index:9999;
+
+    animation:slideIn 0.8s ease;
+}
+
+#pikachu-popup img{
+    width:140px;
+    height:auto;
+}
+
+.speech-bubble{
+    position:absolute;
+
+    bottom:120px;
+    right:40px;
+
+    background:white;
+
+    padding:12px 18px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+    color:#2a75bb;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* Bubble Tail */
+.speech-bubble::after{
+    content:"";
+
+    position:absolute;
+
+    bottom:-12px;
+    right:65px;
+
+    border-width:12px 10px 0 10px;
+    border-style:solid;
+
+    border-color:white transparent transparent transparent;
+}
+
+@keyframes slideIn{
+    from{
+        transform:translateX(200px);
+        opacity:0;
+    }
+
+    to{
+        transform:translateX(0);
+        opacity:1;
     }
 }
